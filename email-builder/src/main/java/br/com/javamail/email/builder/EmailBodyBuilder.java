@@ -1,5 +1,8 @@
 package br.com.javamail.email.builder;
 
+import java.io.File;
+import java.util.List;
+
 import br.com.javamail.email.EmailBody;
 
 /**
@@ -7,48 +10,50 @@ import br.com.javamail.email.EmailBody;
  */
 public interface EmailBodyBuilder {
 
-    /**
-     * Sets the content for the body.
-     * 
-     * @param body
-     *            The body.
-     * @return The builder.
-     */
-    public EmailBodyBuilder content(String body);
+	/**
+	 * Sets the content for the body.
+	 * 
+	 * @param body
+	 *           The body.
+	 * @return The builder.
+	 */
+	public EmailBodyBuilder content(String body);
 
-    /**
-     * Sets the type for the body.
-     * 
-     * @param type
-     *            The type.
-     * @return The builder.
-     */
-    public EmailBodyBuilder type(String type);
+	/**
+	 * Sets the type for the body.
+	 * 
+	 * @param type
+	 *           The type.
+	 * @return The builder.
+	 */
+	public EmailBodyBuilder type(String type);
 
-    /**
-     * Sets content for the target tag.
-     * 
-     * @param tag
-     *            The tag.
-     * @param content
-     *            The content.
-     * @return The builder.
-     */
-    public EmailBodyBuilder replace(String tag, Object content);
+	/**
+	 * Sets content for the target tag.
+	 * 
+	 * @param tag
+	 *           The tag.
+	 * @param content
+	 *           The content.
+	 * @return The builder.
+	 */
+	public EmailBodyBuilder replace(String tag, Object content);
 
-    /**
-     * Sets the delimiter for templates.
-     * 
-     * @param delimiter
-     *            The delimiter.
-     * @return The builder.
-     */
-    public EmailBodyBuilder delimiter(char delimiter);
+	/**
+	 * Sets the delimiter for templates.
+	 * 
+	 * @param delimiter
+	 *           The delimiter.
+	 * @return The builder.
+	 */
+	public EmailBodyBuilder delimiter(char delimiter);
 
-    /**
-     * Creates an EmailBody.
-     * 
-     * @return A new EmailBody instance.
-     */
-    public EmailBody build();
+	/**
+	 * Creates an EmailBody.
+	 * 
+	 * @return A new EmailBody instance.
+	 */
+	public EmailBody build();
+
+	public EmailBodyBuilder attachments(List<File> files);
 }

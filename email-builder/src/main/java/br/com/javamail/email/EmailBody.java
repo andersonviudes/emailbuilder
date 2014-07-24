@@ -1,7 +1,9 @@
 package br.com.javamail.email;
 
 
+import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -16,6 +18,7 @@ import br.com.javamail.email.builder.EmailBodyBuilder;
 public final class EmailBody {
     private final String content;
     private final String type;
+    private final List<File> files;
 
     /**
      * Initializes a new instance of the EmailBody class.
@@ -26,6 +29,7 @@ public final class EmailBody {
     protected EmailBody(Builder builder) {
         this.content = builder.content;
         this.type = builder.type;
+        this.files = builder.files;
     }
 
     /**
@@ -67,6 +71,13 @@ public final class EmailBody {
     }
 
     /**
+	 * @return the files
+	 */
+	public List<File> getFiles() {
+		return files;
+	}
+
+	/**
      * Handles building EmailBody objects.
      */
     public static class Builder implements EmailBodyBuilder {
@@ -74,6 +85,7 @@ public final class EmailBody {
         private String type;
         private Map<String, Object> replacements;
         private Character delimiter;
+        private List<File> files;
 
         /**
          * Initializes a new instance of the Builder class.
@@ -122,5 +134,11 @@ public final class EmailBody {
             }
             return new EmailBody(this);
         }
+
+		@Override
+		public EmailBodyBuilder attachments(List<File> files) {
+			this.files=files;
+			return this;
+		}
     }
 }
