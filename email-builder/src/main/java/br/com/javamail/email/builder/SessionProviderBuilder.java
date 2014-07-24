@@ -1,8 +1,7 @@
 package br.com.javamail.email.builder;
 
 /**
- * Defines a contract for a basic SessionProvider builder. This follows the standard
- * builder pattern described by Joshua Boch in the "Effective Java Reloaded" series.
+ * Defines a contract for a basic SessionProvider builder. 
  */
 public interface SessionProviderBuilder {
     /**

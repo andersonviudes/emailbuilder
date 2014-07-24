@@ -7,8 +7,7 @@ import br.com.javamail.email.EmailBody;
 
 
 /**
- * Defines a contract for a basic Email builder. This follows the standard builder pattern
- * described by Joshua Boch in the "Effective Java Reloaded" series.
+ * Defines a contract for a basic Email builder. 
  */
 public interface EmailBuilder {
 

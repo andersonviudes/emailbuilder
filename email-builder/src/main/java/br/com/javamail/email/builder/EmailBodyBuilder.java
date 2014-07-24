@@ -3,10 +3,7 @@ package br.com.javamail.email.builder;
 import br.com.javamail.email.EmailBody;
 
 /**
- * Defines a contract for implementations that can create basic email bodies. This follows
- * the standard builder pattern described by Joshua Boch in the "Effective Java Reloaded"
- * series. It's slightly modified because my builders are "inspectable" but that's the
- * only difference.
+ * Defines a contract for implementations that can create basic email bodies.
  */
 public interface EmailBodyBuilder {
 
