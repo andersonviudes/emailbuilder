@@ -14,7 +14,7 @@ public class EmailTest {
 		SessionProvider session = SessionProvider.unauthenticated("my.mail.host");
 
 		EmailBody body = EmailBody.builder()
-		        .replace("$name$", "jduv")
+		        .replace("", "jduv")
 		        .delimiter('$')
 		        .content("Hello $name$!")
 		        .build();
