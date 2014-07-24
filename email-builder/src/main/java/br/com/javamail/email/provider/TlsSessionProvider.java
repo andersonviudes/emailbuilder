@@ -27,8 +27,9 @@ public class TlsSessionProvider extends AuthenticatedSessionProvider {
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.host", this.getSmtpHost());
-        props.put("mail.smtp.port", Integer.toString(this.getPort()));
         props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.socketFactory.port", Integer.toString(this.getPort()));
+        props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
 
         final String username = this.getUsername();
         final String password = this.getPassword();
