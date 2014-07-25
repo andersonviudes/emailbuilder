@@ -1,4 +1,8 @@
 package br.com.javamail.email;
+import java.io.File;
+import java.io.IOException;
+import java.util.List;
+
 import javax.mail.MessagingException;
 import javax.mail.internet.InternetAddress;
 
@@ -7,14 +11,18 @@ import org.junit.Test;
 import br.com.javamail.email.provider.AuthenticatedSessionProvider;
 import br.com.javamail.email.provider.SessionProvider;
 
+import com.google.common.collect.Lists;
+
 
 public class EmailTest {
 
 	@Test
-	public void emailAuthenticatedTest() {
+	public void emailAuthenticatedTest() throws IOException {
 		SessionProvider session = AuthenticatedSessionProvider.host("smtp.gmail.com",465).tlsAuth("vieiraviudes@gmail.com", "");
+		List<File> list = Lists.newArrayList(new File("src/test/resources/publicidade.png"));
+		list.add(new File("src/test/resources/459360XXXXXX2772.pdf"));
 		EmailBody body = EmailBody.builder()
-		        .content("Hello Andersonviudes!")
+		        .content("src/test/resources/test.html","UTF-8","html")
 		        .build();
 
 		try {
