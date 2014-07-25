@@ -3,6 +3,7 @@ package br.com.javamail.email.builder;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import br.com.javamail.email.EmailBody;
 
@@ -72,6 +73,14 @@ public interface EmailBodyBuilder {
 	 * @return the builder
 	 */
 	public EmailBodyBuilder attachments(List<File> files);
+	
+	/**
+	 *  Creates attachments in body email
+	 * 
+	 * @param files  
+	 * @return the builder
+	 */
+	public EmailBodyBuilder attachments(Map<String,byte[]> files);
 
 	
 	

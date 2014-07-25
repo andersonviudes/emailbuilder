@@ -1,5 +1,7 @@
 package br.com.javamail.email;
 
+import static org.apache.commons.lang.StringUtils.isNotBlank;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -8,7 +10,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang.StringUtils;
 import org.stringtemplate.v4.ST;
 
 import br.com.javamail.email.builder.EmailBodyBuilder;
@@ -20,7 +21,7 @@ public final class EmailBody {
 	private final String content;
 	private final String type;
 	private final String encode;
-	private final List<File> files;
+	private final Attachment files;
 
 	/**
 	 * Initializes a new instance of the EmailBody class.
@@ -76,7 +77,7 @@ public final class EmailBody {
 	/**
 	 * @return the files
 	 */
-	public List<File> getFiles() {
+	public Attachment getFiles() {
 		return files;
 	}
 	
@@ -94,7 +95,7 @@ public final class EmailBody {
 
 		private Map<String, Object> replacements;
 		private Character delimiter;
-		private List<File> files;
+		private Attachment files;
 
 		/**
 		 * Initializes a new instance of the Builder class.
@@ -130,10 +131,8 @@ public final class EmailBody {
 
 		@Override
 		public EmailBody build() {
-			if (StringUtils.isNotBlank(this.content) && this.replacements.size() != 0) {
-				// Use StringTemplate for replacements.
+			if (isNotBlank(this.content) && this.replacements.size() != 0) {
 				ST template = this.delimiter == null ? new ST(this.content) : new ST(this.content, this.delimiter, this.delimiter);
-
 				for (Entry<String, Object> entry : this.replacements.entrySet()) {
 					template.add(entry.getKey(), entry.getValue());
 				}
@@ -144,7 +143,16 @@ public final class EmailBody {
 
 		@Override
 		public EmailBodyBuilder attachments(List<File> files) {
-			this.files = files;
+			Attachment attachment = new Attachment();
+			attachment.setFilesFile(files);
+			this.files = attachment;
+			return this;
+		}
+		
+		@Override
+		public EmailBodyBuilder attachments(Map<String, byte[]> files) {
+			Attachment attachment = new Attachment();
+			attachment.setFilesByte(files);
 			return this;
 		}
 
@@ -163,6 +171,7 @@ public final class EmailBody {
 		public void setEncode(String encode) {
 			this.encode = encode;
 		}
+		
 	}
 
 	

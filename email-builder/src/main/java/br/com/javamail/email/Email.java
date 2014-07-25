@@ -7,8 +7,10 @@ import static org.apache.commons.collections.CollectionUtils.isNotEmpty;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map.Entry;
 
 import javax.activation.DataHandler;
+import javax.activation.DataSource;
 import javax.activation.FileDataSource;
 import javax.mail.Message;
 import javax.mail.MessagingException;
@@ -18,6 +20,10 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
+import javax.mail.util.ByteArrayDataSource;
+
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections.MapUtils;
 
 import br.com.javamail.email.builder.EmailBuilder;
 import br.com.javamail.email.provider.SessionProvider;
@@ -144,24 +150,45 @@ public final class Email {
 			message.addRecipients(Message.RecipientType.BCC, this.getBccAddresses().toArray(new InternetAddress[this.getBccAddresses().size()]));
 		}
 
-		if (isNotEmpty(this.getBody().getFiles())) {
+		if (this.getBody().getFiles()!=null) {
 			Multipart mp = new MimeMultipart();
 			MimeBodyPart corpoEmail = new MimeBodyPart();
 			corpoEmail.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType());
 			mp.addBodyPart(corpoEmail);
-			for (File file : this.getBody().getFiles()) {
-				MimeBodyPart mbp2 = new MimeBodyPart();
-				FileDataSource fds = new FileDataSource(file);
-				mbp2.setDataHandler(new DataHandler(fds));
-				mbp2.setFileName(fds.getName());
-				mbp2.setHeader("Content-ID",file.getName()); 
-				mp.addBodyPart(mbp2);
+			if(CollectionUtils.isNotEmpty(this.getBody().getFiles().getFilesFile())){
+				addattachmentFile(this.getBody().getFiles(),mp);
+			} else if(MapUtils.isNotEmpty(this.getBody().getFiles().getFilesByte())){
+				addattachmentFile(this.getBody().getFiles(),mp);
 			}
 			message.setContent(mp);
 		} else {
 			message.setContent(this.getBody().getContent(), this.getBody().getType());
 		}
 		Transport.send(message);
+	}
+	
+	protected void addattachmentFile(Attachment attachment, Multipart mp) throws MessagingException{
+		for (File file : attachment.getFilesFile()) {
+			MimeBodyPart mbp2 = new MimeBodyPart();
+			FileDataSource fds = new FileDataSource(file);
+			mbp2.setDataHandler(new DataHandler(fds));
+			mbp2.setFileName(fds.getName());
+			mbp2.setHeader("Content-ID",file.getName()); 
+			mp.addBodyPart(mbp2);
+		}
+	}
+	
+	protected void addattachmentFileByteArray(Attachment attachment,Multipart mp) throws MessagingException{
+		for (Entry<String, byte[]> entry : attachment.getFilesByte().entrySet()) {
+			String arquivo = entry.getKey();
+			byte[] data = entry.getValue();
+			MimeBodyPart mbp2 = new MimeBodyPart();
+			DataSource fds = new ByteArrayDataSource(data,arquivo);
+			mbp2.setDataHandler(new DataHandler(fds));
+			mbp2.setFileName(fds.getName());
+			mbp2.setHeader("Content-ID",arquivo); 
+			mp.addBodyPart(mbp2);
+		}
 	}
 
 	/**
