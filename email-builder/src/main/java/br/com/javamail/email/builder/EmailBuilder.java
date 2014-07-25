@@ -18,7 +18,7 @@ public interface EmailBuilder {
      *            The address to add.
      * @return The builder.
      */
-    public EmailBuilder to(InternetAddress toAddress);
+    public EmailBuilder to(InternetAddress... toAddress);
 
     /**
      * Sets the from address.
@@ -36,7 +36,7 @@ public interface EmailBuilder {
      *            The address to add.
      * @return The builder.
      */
-    public EmailBuilder cc(InternetAddress ccAddress);
+    public EmailBuilder cc(InternetAddress... ccAddress);
 
     /**
      * Adds an address to the BCC list.
@@ -45,7 +45,7 @@ public interface EmailBuilder {
      *            The address to add.
      * @return The builder.
      */
-    public EmailBuilder bcc(InternetAddress bccAddress);
+    public EmailBuilder bcc(InternetAddress... bccAddress);
 
     /**
      * Sets the subject line of the email.

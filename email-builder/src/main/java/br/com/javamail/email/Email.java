@@ -1,9 +1,11 @@
 package br.com.javamail.email;
 
-import static org.apache.commons.collections.CollectionUtils.*;
+import static com.google.common.base.Preconditions.checkArgument;
+import static com.google.common.base.Preconditions.checkState;
+import static com.google.common.collect.Lists.newArrayList;
+import static org.apache.commons.collections.CollectionUtils.isNotEmpty;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.activation.DataHandler;
@@ -149,18 +151,16 @@ public final class Email {
 			mp.addBodyPart(corpoEmail);
 			for (File file : this.getBody().getFiles()) {
 				MimeBodyPart mbp2 = new MimeBodyPart();
-				// anexa o arquivo na mensagem
 				FileDataSource fds = new FileDataSource(file);
 				mbp2.setDataHandler(new DataHandler(fds));
 				mbp2.setFileName(fds.getName());
+				mbp2.setHeader("Content-ID",file.getName()); 
 				mp.addBodyPart(mbp2);
 			}
 			message.setContent(mp);
 		} else {
 			message.setContent(this.getBody().getContent(), this.getBody().getType());
 		}
-
-		// Away with it.
 		Transport.send(message);
 	}
 
@@ -187,49 +187,39 @@ public final class Email {
 		 *           The session provider.
 		 */
 		public Builder(SessionProvider sessionProvider) {
-			if (sessionProvider == null) {
-				throw new IllegalArgumentException("Session provider cannot be null!");
-			}
+			checkArgument(sessionProvider!=null,"Session Provider cannot be null!");
 
 			this.fromAddress = null;
-			this.toAddresses = new ArrayList<InternetAddress>();
-			this.ccAddresses = new ArrayList<InternetAddress>();
-			this.bccAddresses = new ArrayList<InternetAddress>();
+			this.toAddresses = newArrayList();
+			this.ccAddresses = newArrayList();
+			this.bccAddresses = newArrayList();
 			this.subject = "";
 			this.body = EmailBody.fromString("");
 			this.sessionProvider = sessionProvider;
 		}
 
 		@Override
-		public EmailBuilder to(InternetAddress toAddress) {
-			if (toAddress == null) {
-				throw new IllegalArgumentException("TO address cannot be null!");
-			}
-			this.toAddresses.add(toAddress);
+		public EmailBuilder to(InternetAddress... toAddress) {
+			this.toAddresses.addAll(newArrayList(toAddress));
 			return this;
 		}
 
 		@Override
 		public EmailBuilder from(InternetAddress fromAddress) {
-			if (fromAddress == null) {
-				throw new IllegalArgumentException("FROM address cannot be null!");
-			}
 			this.fromAddress = fromAddress;
 			return this;
 		}
 
 		@Override
-		public EmailBuilder cc(InternetAddress ccAddress) {
-			this.ccAddresses.add(ccAddress);
+		public EmailBuilder cc(InternetAddress... ccAddress) {
+			this.ccAddresses.addAll(newArrayList(ccAddress));
 			return this;
 		}
 
 		@Override
-		public EmailBuilder bcc(InternetAddress bccAddress) {
-			if (bccAddress == null) {
-				throw new IllegalArgumentException("BCC address cannot be null!");
-			}
-			this.bccAddresses.add(bccAddress);
+		public EmailBuilder bcc(InternetAddress... bccAddress) {
+			checkArgument(isNotEmpty(bccAddresses),"BCC address cannot be null!");
+			this.bccAddresses.addAll(newArrayList(bccAddress));
 			return this;
 		}
 
@@ -241,24 +231,15 @@ public final class Email {
 
 		@Override
 		public EmailBuilder body(EmailBody body) {
-			if (body == null) {
-				throw new IllegalArgumentException("Body cannot be null!");
-			}
+			checkArgument(body != null,"Body cannot be null!");
 			this.body = body;
 			return this;
 		}
 
 		@Override
 		public Email build() {
-			// Do some validation. We at least need a from address and one to
-			// address.
-			if (this.fromAddress == null) {
-				throw new IllegalStateException("From address cannot be null or empty!");
-			}
-			if (isEmpty(this.toAddresses)) {
-				throw new IllegalArgumentException("At least one TO: address is required!");
-			}
-
+			checkState(this.fromAddress != null,"From address cannot be null or empty!");
+			checkArgument(isNotEmpty(this.toAddresses),"At least one TO: address is required!");
 			return new Email(this);
 		}
 	}

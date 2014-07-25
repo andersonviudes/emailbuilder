@@ -19,6 +19,7 @@ import br.com.javamail.email.builder.EmailBodyBuilder;
 public final class EmailBody {
 	private final String content;
 	private final String type;
+	private final String encode;
 	private final List<File> files;
 
 	/**
@@ -31,6 +32,7 @@ public final class EmailBody {
 		this.content = builder.content;
 		this.type = builder.type;
 		this.files = builder.files;
+		this.encode = builder.encode;
 	}
 
 	/**
@@ -76,6 +78,10 @@ public final class EmailBody {
 	 */
 	public List<File> getFiles() {
 		return files;
+	}
+	
+	public String getEncode() {
+		return this.encode;
 	}
 
 	/**
@@ -159,7 +165,5 @@ public final class EmailBody {
 		}
 	}
 
-	public String getEncode() {
-		return null;
-	}
+	
 }
