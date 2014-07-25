@@ -1,12 +1,21 @@
 package br.com.javamail.email.builder;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import br.com.javamail.email.EmailBody;
 
 /**
  * Defines a contract for implementations that can create basic email bodies.
+ */
+/**
+ * @author Indra
+ *
+ */
+/**
+ * @author Indra
+ *
  */
 public interface EmailBodyBuilder {
 
@@ -55,5 +64,23 @@ public interface EmailBodyBuilder {
 	 */
 	public EmailBody build();
 
+	
+	/**
+	 *  Creates attachments in body email
+	 * 
+	 * @param files
+	 * @return the builder
+	 */
 	public EmailBodyBuilder attachments(List<File> files);
+
+	
+	
+	/**
+	 * @param file of text
+	 * @param encode type
+	 * @param type of MINEType
+	 * @return the builder
+	 * @throws IOException
+	 */
+	public EmailBodyBuilder content(String file, String encode, String type) throws IOException;
 }

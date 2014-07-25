@@ -145,7 +145,7 @@ public final class Email {
 		if (isNotEmpty(this.getBody().getFiles())) {
 			Multipart mp = new MimeMultipart();
 			MimeBodyPart corpoEmail = new MimeBodyPart();
-			corpoEmail.setText(this.getBody().getContent());
+			corpoEmail.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType());
 			mp.addBodyPart(corpoEmail);
 			for (File file : this.getBody().getFiles()) {
 				MimeBodyPart mbp2 = new MimeBodyPart();
