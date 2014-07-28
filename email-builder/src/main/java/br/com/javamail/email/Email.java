@@ -7,7 +7,6 @@ import static org.apache.commons.collections.CollectionUtils.isNotEmpty;
 
 import java.io.File;
 import java.util.List;
-import java.util.Map.Entry;
 
 import javax.activation.DataHandler;
 import javax.activation.DataSource;
@@ -22,11 +21,11 @@ import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import javax.mail.util.ByteArrayDataSource;
 
-import org.apache.commons.collections.CollectionUtils;
-import org.apache.commons.collections.MapUtils;
-
 import br.com.javamail.email.builder.EmailBuilder;
 import br.com.javamail.email.provider.SessionProvider;
+
+import com.google.common.collect.Table.Cell;
+import com.google.common.net.MediaType;
 
 /**
  * Abstract object representing an email.
@@ -137,28 +136,28 @@ public final class Email {
 
 		// Set TO addresses.
 		if (isNotEmpty(this.getToAddresses())) {
-			message.addRecipients(Message.RecipientType.TO, this.getToAddresses().toArray(new InternetAddress[this.getToAddresses().size()]));
+			message.addRecipients(Message.RecipientType.TO, InternetAddress.toString(this.getToAddresses().toArray(new InternetAddress[this.getToAddresses().size()])));
 		}
 
 		// Set CC addresses
 		if (isNotEmpty(this.getCcAddresses())) {
-			message.addRecipients(Message.RecipientType.CC, this.getCcAddresses().toArray(new InternetAddress[this.getCcAddresses().size()]));
+			message.addRecipients(Message.RecipientType.CC, InternetAddress.toString(this.getCcAddresses().toArray(new InternetAddress[this.getCcAddresses().size()])));
 		}
 
 		// Set BCC addresses
 		if (isNotEmpty(this.getBccAddresses())) {
-			message.addRecipients(Message.RecipientType.BCC, this.getBccAddresses().toArray(new InternetAddress[this.getBccAddresses().size()]));
+			message.addRecipients(Message.RecipientType.BCC, InternetAddress.toString(this.getBccAddresses().toArray(new InternetAddress[this.getBccAddresses().size()])));
 		}
 
-		if (this.getBody().getFiles()!=null) {
+		if (this.getBody().getFiles() != null) {
 			Multipart mp = new MimeMultipart();
 			MimeBodyPart corpoEmail = new MimeBodyPart();
-			corpoEmail.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType());
+			corpoEmail.setText(this.getBody().getContent());
 			mp.addBodyPart(corpoEmail);
-			if(CollectionUtils.isNotEmpty(this.getBody().getFiles().getFilesFile())){
-				addattachmentFile(this.getBody().getFiles(),mp);
-			} else if(MapUtils.isNotEmpty(this.getBody().getFiles().getFilesByte())){
-				addattachmentFile(this.getBody().getFiles(),mp);
+			if (isNotEmpty(this.getBody().getFiles().getFilesFile())) {
+				addattachmentFile(this.getBody().getFiles(), mp);
+			} else if (this.getBody().getFiles().getFilesByte().size()>0) {
+				addattachmentFileByteArray(this.getBody().getFiles(), mp);
 			}
 			message.setContent(mp);
 		} else {
@@ -166,27 +165,28 @@ public final class Email {
 		}
 		Transport.send(message);
 	}
-	
-	protected void addattachmentFile(Attachment attachment, Multipart mp) throws MessagingException{
+
+	protected void addattachmentFile(Attachment attachment, Multipart mp) throws MessagingException {
 		for (File file : attachment.getFilesFile()) {
 			MimeBodyPart mbp2 = new MimeBodyPart();
 			FileDataSource fds = new FileDataSource(file);
 			mbp2.setDataHandler(new DataHandler(fds));
 			mbp2.setFileName(fds.getName());
-			mbp2.setHeader("Content-ID",file.getName()); 
+			mbp2.setHeader("Content-ID", file.getName());
 			mp.addBodyPart(mbp2);
 		}
 	}
-	
-	protected void addattachmentFileByteArray(Attachment attachment,Multipart mp) throws MessagingException{
-		for (Entry<String, byte[]> entry : attachment.getFilesByte().entrySet()) {
-			String arquivo = entry.getKey();
+
+	protected void addattachmentFileByteArray(Attachment attachment, Multipart mp) throws MessagingException {
+		for (Cell<MediaType, String, byte[]> entry : attachment.getFilesByte().cellSet()) {
+			String arquivo = entry.getColumnKey();
+			MediaType mediaType = entry.getRowKey();
 			byte[] data = entry.getValue();
 			MimeBodyPart mbp2 = new MimeBodyPart();
-			DataSource fds = new ByteArrayDataSource(data,arquivo);
+			DataSource fds = new ByteArrayDataSource(data, mediaType.type());
 			mbp2.setDataHandler(new DataHandler(fds));
 			mbp2.setFileName(fds.getName());
-			mbp2.setHeader("Content-ID",arquivo); 
+			mbp2.setHeader("Content-ID", arquivo);
 			mp.addBodyPart(mbp2);
 		}
 	}
@@ -214,7 +214,7 @@ public final class Email {
 		 *           The session provider.
 		 */
 		public Builder(SessionProvider sessionProvider) {
-			checkArgument(sessionProvider!=null,"Session Provider cannot be null!");
+			checkArgument(sessionProvider != null, "Session Provider cannot be null!");
 
 			this.fromAddress = null;
 			this.toAddresses = newArrayList();
@@ -245,7 +245,7 @@ public final class Email {
 
 		@Override
 		public EmailBuilder bcc(InternetAddress... bccAddress) {
-			checkArgument(isNotEmpty(bccAddresses),"BCC address cannot be null!");
+			checkArgument(isNotEmpty(bccAddresses), "BCC address cannot be null!");
 			this.bccAddresses.addAll(newArrayList(bccAddress));
 			return this;
 		}
@@ -258,15 +258,15 @@ public final class Email {
 
 		@Override
 		public EmailBuilder body(EmailBody body) {
-			checkArgument(body != null,"Body cannot be null!");
+			checkArgument(body != null, "Body cannot be null!");
 			this.body = body;
 			return this;
 		}
 
 		@Override
 		public Email build() {
-			checkState(this.fromAddress != null,"From address cannot be null or empty!");
-			checkArgument(isNotEmpty(this.toAddresses),"At least one TO: address is required!");
+			checkState(this.fromAddress != null, "From address cannot be null or empty!");
+			checkArgument(isNotEmpty(this.toAddresses), "At least one TO: address is required!");
 			return new Email(this);
 		}
 	}

@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+import com.google.common.collect.Table;
+import com.google.common.net.MediaType;
+
 import br.com.javamail.email.EmailBody;
 
 /**
@@ -80,7 +83,7 @@ public interface EmailBodyBuilder {
 	 * @param files  
 	 * @return the builder
 	 */
-	public EmailBodyBuilder attachments(Map<String,byte[]> files);
+	public EmailBodyBuilder attachments(Table<MediaType, String, byte[]> files);
 
 	
 	

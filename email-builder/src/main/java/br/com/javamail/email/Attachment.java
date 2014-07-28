@@ -1,8 +1,12 @@
 package br.com.javamail.email;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
+
+import com.google.common.collect.HashBasedTable;
+import com.google.common.collect.Table;
+import com.google.common.net.MediaType;
 
 /**
  * 
@@ -12,8 +16,8 @@ import java.util.Map;
  */
 public class Attachment {
 
-	private List<File> filesFile;
-	private Map<String, byte[]> filesByte;
+	private List<File> filesFile = Collections.emptyList();
+	private Table<MediaType,String, byte[]> filesByte = HashBasedTable.create();
 
 	public List<File> getFilesFile() {
 		return filesFile;
@@ -23,12 +27,13 @@ public class Attachment {
 		this.filesFile = filesFile;
 	}
 
-	public Map<String, byte[]> getFilesByte() {
+	public Table<MediaType, String, byte[]> getFilesByte() {
 		return filesByte;
 	}
 
-	public void setFilesByte(Map<String, byte[]> filesByte) {
+	public void setFilesByte(Table<MediaType, String, byte[]> filesByte) {
 		this.filesByte = filesByte;
 	}
-
+	
+	
 }

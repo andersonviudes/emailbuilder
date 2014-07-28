@@ -12,6 +12,9 @@ import java.util.Map.Entry;
 import org.apache.commons.io.FileUtils;
 import org.stringtemplate.v4.ST;
 
+import com.google.common.collect.Table;
+import com.google.common.net.MediaType;
+
 import br.com.javamail.email.builder.EmailBodyBuilder;
 
 /**
@@ -150,7 +153,7 @@ public final class EmailBody {
 		}
 		
 		@Override
-		public EmailBodyBuilder attachments(Map<String, byte[]> files) {
+		public EmailBodyBuilder attachments(Table<MediaType, String, byte[]> files) {
 			Attachment attachment = new Attachment();
 			attachment.setFilesByte(files);
 			return this;
