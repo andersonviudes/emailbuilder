@@ -3,12 +3,11 @@ package br.com.javamail.email.builder;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
+
+import br.com.javamail.email.EmailBody;
 
 import com.google.common.collect.Table;
 import com.google.common.net.MediaType;
-
-import br.com.javamail.email.EmailBody;
 
 /**
  * Defines a contract for implementations that can create basic email bodies.
