@@ -152,7 +152,7 @@ public final class Email {
 		if (this.getBody().getFiles() != null) {
 			Multipart mp = new MimeMultipart();
 			MimeBodyPart corpoEmail = new MimeBodyPart();
-			corpoEmail.setText(this.getBody().getContent());
+			corpoEmail.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType().replace("text/", ""));
 			mp.addBodyPart(corpoEmail);
 			if (isNotEmpty(this.getBody().getFiles().getFilesFile())) {
 				addattachmentFile(this.getBody().getFiles(), mp);
@@ -161,7 +161,7 @@ public final class Email {
 			}
 			message.setContent(mp);
 		} else {
-			message.setContent(this.getBody().getContent(), this.getBody().getType());
+			message.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType().replace("text/", ""));
 		}
 		Transport.send(message);
 	}
@@ -185,7 +185,7 @@ public final class Email {
 			MimeBodyPart mbp2 = new MimeBodyPart();
 			DataSource fds = new ByteArrayDataSource(data, mediaType.type());
 			mbp2.setDataHandler(new DataHandler(fds));
-			mbp2.setFileName(fds.getName());
+			mbp2.setFileName(arquivo);
 			mbp2.setHeader("Content-ID", arquivo);
 			mp.addBodyPart(mbp2);
 		}

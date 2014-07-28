@@ -105,7 +105,7 @@ public final class EmailBody {
 		 */
 		public Builder() {
 			this.replacements = new HashMap<String, Object>();
-			this.type = "text/html";
+			this.type = "text/plain";
 		}
 
 		@Override
