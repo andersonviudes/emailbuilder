@@ -183,7 +183,7 @@ public final class Email {
 			MediaType mediaType = entry.getRowKey();
 			byte[] data = entry.getValue();
 			MimeBodyPart mbp2 = new MimeBodyPart();
-			DataSource fds = new ByteArrayDataSource(data, mediaType.type());
+			DataSource fds = new ByteArrayDataSource(data, mediaType.toString());
 			mbp2.setDataHandler(new DataHandler(fds));
 			mbp2.setFileName(arquivo);
 			mbp2.setHeader("Content-ID", arquivo);

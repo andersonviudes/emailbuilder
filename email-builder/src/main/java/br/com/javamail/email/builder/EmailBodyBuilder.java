@@ -9,6 +9,7 @@ import br.com.javamail.email.EmailBody;
 import com.google.common.collect.Table;
 import com.google.common.net.MediaType;
 
+
 /**
  * Defines a contract for implementations that can create basic email bodies.
  */
@@ -87,6 +88,9 @@ public interface EmailBodyBuilder {
 	
 	
 	/**
+	 * 
+	 * Sets the content for the body. 
+	 * 
 	 * @param file of text
 	 * @param encode type
 	 * @param type of MINEType
@@ -94,4 +98,13 @@ public interface EmailBodyBuilder {
 	 * @throws IOException
 	 */
 	public EmailBodyBuilder content(String file, String encode, String type) throws IOException;
+	
+	/**
+	 * Sets the content for the body.
+	 * 
+	 * @param body
+	 * @param encode
+	 * @return
+	 */
+	public EmailBodyBuilder content(String body, String encode);
 }

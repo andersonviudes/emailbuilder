@@ -9,13 +9,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.apache.commons.io.FileUtils;
 import org.stringtemplate.v4.ST;
+
+import br.com.javamail.email.builder.EmailBodyBuilder;
 
 import com.google.common.collect.Table;
 import com.google.common.net.MediaType;
-
-import br.com.javamail.email.builder.EmailBodyBuilder;
 
 /**
  * The body of an email.
@@ -105,7 +104,7 @@ public final class EmailBody {
 		 */
 		public Builder() {
 			this.replacements = new HashMap<String, Object>();
-			this.type = "text/plain";
+			this.type = "text/html";
 		}
 
 		@Override
@@ -156,12 +155,13 @@ public final class EmailBody {
 		public EmailBodyBuilder attachments(Table<MediaType, String, byte[]> files) {
 			Attachment attachment = new Attachment();
 			attachment.setFilesByte(files);
+			this.files = attachment;
 			return this;
 		}
 
 		@Override
-		public EmailBodyBuilder content(String arquivo, String encode, String type) throws IOException {
-			content = FileUtils.readFileToString(new File(arquivo));
+		public EmailBodyBuilder content(String body, String encode, String type) throws IOException {
+			this.content = body;
 			this.type = type;
 			this.encode = encode;
 			return this;
@@ -173,6 +173,13 @@ public final class EmailBody {
 
 		public void setEncode(String encode) {
 			this.encode = encode;
+		}
+
+		@Override
+		public EmailBodyBuilder content(String body, String encode) {
+			this.content = body;
+			this.encode = encode;
+			return this;
 		}
 		
 	}
