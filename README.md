@@ -16,7 +16,7 @@ By using the session provider builder classes you can build out whichever one of
 
 Comments and critiques are welcome, and feel free to use it in your own projects. If you do any vast improvements to the code base, I'd appreciate a pull request.
 
-- Multi-part email bodies are currently supported.
+- Multi-part email body are currently supported.
 - Support multiple encodes in the email body.
 - Support Files and attachments array of bytes.
 
