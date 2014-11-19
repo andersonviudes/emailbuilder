@@ -17,4 +17,11 @@ public interface SessionProviderBuilder {
      * @return The port.
      */
     public int getPort();
+
+    /**
+     * Gets the Debug mode.
+     * 
+     * @return The port.
+     */
+	public boolean getDebug();
 }

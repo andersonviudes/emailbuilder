@@ -7,6 +7,7 @@ import javax.mail.Session;
 
 import br.com.javamail.email.builder.AuthenticatedSessionProviderBuilder;
 
+
 /**
  * Creates authenticated sessions with SSL turned on.
  */
@@ -33,12 +34,14 @@ public class SslSessionProvider extends AuthenticatedSessionProvider {
 
         final String username = this.getUsername();
         final String password = this.getPassword();
-        return Session.getInstance(props,
+        Session session = Session.getInstance(props,
                 new javax.mail.Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
                         return new PasswordAuthentication(username, password);
                     }
                 });
+        session.setDebug(getDebug());
+        return session;
     }
 
 }

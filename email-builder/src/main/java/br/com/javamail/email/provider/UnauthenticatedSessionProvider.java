@@ -25,7 +25,9 @@ public class UnauthenticatedSessionProvider extends SessionProvider {
         props.put("mail.smtp.auth", "false");
         props.put("mail.smtp.host", this.getSmtpHost());
         props.put("mail.smtp.port", Integer.toString(this.getPort()));
-        return Session.getInstance(props);
+        Session session = Session.getInstance(props);
+        session.setDebug(getDebug());
+        return session;
     }
 
 }

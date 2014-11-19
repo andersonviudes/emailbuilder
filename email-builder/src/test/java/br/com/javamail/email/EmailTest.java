@@ -5,7 +5,6 @@ import java.util.List;
 
 import javax.mail.MessagingException;
 import javax.mail.internet.InternetAddress;
-import javax.ws.rs.core.MediaType;
 
 import org.apache.commons.lang.CharEncoding;
 import org.junit.Test;
@@ -25,7 +24,7 @@ public class EmailTest {
 		list.add(new File("src/test/resources/459360XXXXXX2772.pdf"));
 		EmailBody body = EmailBody.builder()
 				.attachments(list)
-		        .content("src/test/resources/test.html",CharEncoding.UTF_8,MediaType.TEXT_HTML)
+		        .content("src/test/resources/test.html",CharEncoding.UTF_8,"html")
 		        .build();
 
 		try {

@@ -9,6 +9,7 @@ import javax.mail.Session;
 import br.com.javamail.email.builder.AuthenticatedSessionProviderBuilder;
 
 
+
 /**
  * Base authenticated session provider.
  */
@@ -67,8 +68,23 @@ public class AuthenticatedSessionProvider extends SessionProvider {
      * @return A new builder.
      */
     public static Builder host(String host, int port) {
-        return new Builder(host, port);
+        return new Builder(host, port, false);
     }
+    
+    /**
+     * Creates a new builder with the target host and port number.
+     * 
+     * @param host
+     *            The host.
+     * @param port
+     *            The port number.
+     * @return A new builder.
+     */
+    public static Builder host(String host, int port, boolean debug) {
+        return new Builder(host, port, debug);
+    }
+    
+    
 
     @Override
     public Session getSession() {
@@ -79,12 +95,14 @@ public class AuthenticatedSessionProvider extends SessionProvider {
 
         final String username = this.getUsername();
         final String password = this.getPassword();
-        return Session.getInstance(props,
+        Session instance = Session.getInstance(props,
                 new Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
                         return new PasswordAuthentication(username, password);
                     }
                 });
+        instance.setDebug(getDebug());
+        return instance;
     }
 
     /**
@@ -113,7 +131,11 @@ public class AuthenticatedSessionProvider extends SessionProvider {
          *            The port.
          */
         public Builder(String host, int port) {
-            super(host, port);
+            super(host, port, false);
+        }
+        
+        public Builder(String host, int port, boolean debug) {
+            super(host, port, debug);
         }
 
         @Override

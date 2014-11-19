@@ -41,9 +41,10 @@ Email.session(session)
 Send an email using TLS security.
 ```java
 SessionProvider session = AuthenticatedSessionProvider.host("my.mail.host").tlsAuth("user", "pass");
-
+Table<MediaType, String, byte[]> attachments = HashBasedTable.create();
 EmailBody body = EmailBody.builder()
-        .content("This is my email body")
+        .content("This is my email body",CharEncoding.UTF_8,"html")
+        .attachments(attachments)
         .build();
 
 Email.session(session)
@@ -62,12 +63,13 @@ SessionProvider session = SessionProvider.unauthenticated("my.mail.host");
 EmailBody body = EmailBody.builder()
         .replace("$name$", "jduv")
         .delimiter('$')
-        .content("Hello $name$!")
+        .content("Hello $name$!",CharEncoding.UTF_8,"html")
         .build();
 
 Email.session(session)
         .from(new InternetAddress("from@myaddress.com"))
         .to(new InternetAddress("target@theiraddress.com"))
+        .attachments(list)
         .subject("Hello world")
         .body(body)
         .build()
@@ -78,4 +80,4 @@ TODO:
 -----
 Here's a list of known issues that hopefully I'll get around to fixing one day.
 
-- Multi-part email bodies are currently unsupported.
+- Multi-part email bodies are currently supported.

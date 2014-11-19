@@ -6,6 +6,7 @@ import br.com.javamail.email.Email;
 import br.com.javamail.email.EmailBody;
 
 
+
 /**
  * Defines a contract for a basic Email builder. 
  */

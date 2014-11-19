@@ -14,11 +14,13 @@ import javax.activation.FileDataSource;
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.Multipart;
+import javax.mail.Part;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
+import javax.mail.internet.PreencodedMimeBodyPart;
 import javax.mail.util.ByteArrayDataSource;
 
 import br.com.javamail.email.builder.EmailBuilder;
@@ -133,7 +135,6 @@ public final class Email {
 		message.setSubject(this.getSubject());
 		// Set from address.
 		message.setFrom(this.getFromAddress());
-
 		// Set TO addresses.
 		if (isNotEmpty(this.getToAddresses())) {
 			message.addRecipients(Message.RecipientType.TO, InternetAddress.toString(this.getToAddresses().toArray(new InternetAddress[this.getToAddresses().size()])));
@@ -151,24 +152,26 @@ public final class Email {
 
 		if (this.getBody().getFiles() != null) {
 			Multipart mp = new MimeMultipart();
-			MimeBodyPart corpoEmail = new MimeBodyPart();
+			PreencodedMimeBodyPart corpoEmail = new PreencodedMimeBodyPart("base64");
 			corpoEmail.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType().replace("text/", ""));
 			mp.addBodyPart(corpoEmail);
 			if (isNotEmpty(this.getBody().getFiles().getFilesFile())) {
-				addattachmentFile(this.getBody().getFiles(), mp);
+				addAttachmentFile(this.getBody().getFiles(), mp);
 			} else if (this.getBody().getFiles().getFilesByte().size()>0) {
-				addattachmentFileByteArray(this.getBody().getFiles(), mp);
+				addAttachmentFileByteArray(this.getBody().getFiles(), mp);
 			}
 			message.setContent(mp);
 		} else {
 			message.setText(this.getBody().getContent(),this.getBody().getEncode(),this.getBody().getType().replace("text/", ""));
 		}
+		message.saveChanges();
 		Transport.send(message);
 	}
 
-	protected void addattachmentFile(Attachment attachment, Multipart mp) throws MessagingException {
+	protected void addAttachmentFile(Attachment attachment, Multipart mp) throws MessagingException {
 		for (File file : attachment.getFilesFile()) {
 			MimeBodyPart mbp2 = new MimeBodyPart();
+			mbp2.setDisposition(Part.ATTACHMENT);
 			FileDataSource fds = new FileDataSource(file);
 			mbp2.setDataHandler(new DataHandler(fds));
 			mbp2.setFileName(fds.getName());
@@ -177,12 +180,13 @@ public final class Email {
 		}
 	}
 
-	protected void addattachmentFileByteArray(Attachment attachment, Multipart mp) throws MessagingException {
+	protected void addAttachmentFileByteArray(Attachment attachment, Multipart mp) throws MessagingException {
 		for (Cell<MediaType, String, byte[]> entry : attachment.getFilesByte().cellSet()) {
 			String arquivo = entry.getColumnKey();
 			MediaType mediaType = entry.getRowKey();
 			byte[] data = entry.getValue();
 			MimeBodyPart mbp2 = new MimeBodyPart();
+			mbp2.setDisposition(Part.ATTACHMENT);
 			DataSource fds = new ByteArrayDataSource(data, mediaType.toString());
 			mbp2.setDataHandler(new DataHandler(fds));
 			mbp2.setFileName(arquivo);

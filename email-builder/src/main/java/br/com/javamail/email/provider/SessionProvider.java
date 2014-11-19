@@ -6,6 +6,7 @@ import org.apache.commons.lang.StringUtils;
 
 import br.com.javamail.email.builder.SessionProviderBuilder;
 
+
 /**
  * Provides sessions for mail clients.
  */
@@ -13,6 +14,7 @@ public abstract class SessionProvider {
 	public static final int DEFAULT_SMTP_PORT = 25;
 	private final String smtpHost;
 	private final int port;
+	private boolean debug;
 
 	/**
 	 * Initializes a new instance of the SessionProvider class.
@@ -23,6 +25,7 @@ public abstract class SessionProvider {
 	public SessionProvider(SessionProviderBuilder builder) {
 		this.smtpHost = builder.getSmtpHost();
 		this.port = builder.getPort();
+		this.debug = builder.getDebug();
 	}
 
 	/**
@@ -45,9 +48,10 @@ public abstract class SessionProvider {
 	 *           The port number.
 	 * @return An unauthenticated session provider.
 	 */
-	public static SessionProvider unauthenticated(String host, int port) {
-		return new Builder(host, port).unauthenticated();
+	public static SessionProvider unauthenticated(String host, int port, boolean debug) {
+		return new Builder(host, port,debug).unauthenticated();
 	}
+	
 
 	/**
 	 * Gets the host.
@@ -66,6 +70,11 @@ public abstract class SessionProvider {
 	public int getPort() {
 		return this.port;
 	}
+	
+	public boolean getDebug(){
+		return this.debug;
+	}
+	
 
 	/**
 	 * Gets the session.
@@ -80,6 +89,7 @@ public abstract class SessionProvider {
 	public static class Builder implements SessionProviderBuilder {
 		private String host;
 		private int port;
+		private boolean debug;
 
 		/**
 		 * Creates a default session provider builder.
@@ -88,7 +98,7 @@ public abstract class SessionProvider {
 		 *           The host.
 		 */
 		public Builder(String host) {
-			this(host, DEFAULT_SMTP_PORT);
+			this(host, DEFAULT_SMTP_PORT, false);
 		}
 
 		/**
@@ -99,7 +109,7 @@ public abstract class SessionProvider {
 		 * @param port
 		 *           The port.
 		 */
-		public Builder(String host, int port) {
+		public Builder(String host, int port, boolean debug) {
 			if (StringUtils.isBlank(host)) {
 				throw new IllegalArgumentException("Host cannot be null or empty!");
 			}
@@ -109,6 +119,7 @@ public abstract class SessionProvider {
 
 			this.host = host;
 			this.port = port;
+			this.debug = debug;
 		}
 
 		@Override
@@ -128,6 +139,11 @@ public abstract class SessionProvider {
 		 */
 		public SessionProvider unauthenticated() {
 			return new UnauthenticatedSessionProvider(this);
+		}
+
+		@Override
+		public boolean getDebug() {
+			return this.debug;
 		}
 	}
 }
