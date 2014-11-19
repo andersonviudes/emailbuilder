@@ -16,6 +16,8 @@ By using the session provider builder classes you can build out whichever one of
 
 Comments and critiques are welcome, and feel free to use it in your own projects. If you do any vast improvements to the code base, I'd appreciate a pull request.
 
+- Multi-part email bodies are currently supported.
+
 EXAMPLES:
 ---------
 
@@ -75,9 +77,3 @@ Email.session(session)
         .build()
         .send();
 ```
-
-TODO:
------
-Here's a list of known issues that hopefully I'll get around to fixing one day.
-
-- Multi-part email bodies are currently supported.
